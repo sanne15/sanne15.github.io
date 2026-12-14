@@ -1,0 +1,25 @@
+{%- assign app = include.app -%}
+<a class="tile" href="{{ app.url }}" target="_blank" rel="noopener" style="--c:{{ app.color | default: 'var(--game)' }}">
+  <div class="tile-head">
+    <div class="tile-icon" aria-hidden="true">{% if app.icon %}<img src="{{ app.icon | relative_url }}" alt="" loading="lazy"{% if app.pixel %} class="px"{% endif %}>{% else %}{{ app.glyph | default: "·" }}{% endif %}</div>
+    <div>
+      <h3 class="tile-name">{{ app.name | escape }}</h3>
+      {% if app.reading %}<p class="tile-reading">{{ app.reading | escape }}</p>{% endif %}
+    </div>
+  </div>
+  {% if app.tagline %}<p class="tile-tagline">{{ app.tagline | escape }}</p>{% endif %}
+  {% if include.full %}
+  <p class="tile-summary">{{ app.summary | escape }}</p>
+  {% if app.stats and app.stats.size > 0 %}
+  <dl class="tile-stats">
+    {% for s in app.stats %}<div><dt>{{ s.label | escape }}</dt><dd>{{ s.n | escape }}</dd></div>
+    {% endfor %}
+  </dl>
+  {% endif %}
+  {% endif %}
+  <div class="tile-foot">
+    <span class="badge{% if app.status == '운영 중' %} live{% endif %}">{{ app.status | escape }}</span>
+    <span class="badge">{{ app.category | escape }}</span>
+    {% if include.full %}{% for t in app.tags %}<span>#{{ t | escape }}</span>{% endfor %}{% endif %}
+  </div>
+</a>

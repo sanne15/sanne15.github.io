@@ -1,0 +1,9 @@
+---
+layout: null
+sitemap: false
+---
+[{% for post in site.posts %}{% assign c = post.categories | first %}{% assign extra = post.tags | join: " " | append: " " | append: site.data.categories[c].label %}
+{"k":"blog","t":{{ post.title | jsonify }},"u":{{ post.url | relative_url | jsonify }},"s":{{ post.excerpt | strip_html | strip_newlines | truncate: 110 | jsonify }},"x":{{ extra | jsonify }}},{% endfor %}{% for w in site.wiki %}{% assign extra = w.aliases | join: " " | append: " " | append: w.field %}
+{"k":"wiki","t":{{ w.title | jsonify }},"u":{{ w.url | relative_url | jsonify }},"s":{{ w.summary | jsonify }},"x":{{ extra | jsonify }}},{% endfor %}{% for app in site.data.apps %}{% assign extra = app.reading | append: " " | append: app.category | append: " " | append: app.summary %}
+{"k":"game","t":{{ app.name | jsonify }},"u":{{ app.url | jsonify }},"s":{{ app.tagline | jsonify }},"x":{{ extra | jsonify }},"out":true}{% unless forloop.last %},{% endunless %}{% endfor %}
+]

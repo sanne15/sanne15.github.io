@@ -1,16 +1,26 @@
 # sanne15.github.io
 
-개발과 수학 공부를 기록하는 블로그와, 직접 만든 앱을 모아 둔 페이지입니다.
+Project Compactness — 수학과 정보과학 블로그, 글에서 인용하는 위키, 직접 만든 웹게임을 한 사이트에 층으로 쌓았습니다.
 
-- 블로그: https://sanne15.github.io/
-- 앱 모음: https://sanne15.github.io/apps/
+- 3F 블로그: https://sanne15.github.io/blog/
+- 2F 위키: https://sanne15.github.io/wiki/
+- 1F 게임: https://sanne15.github.io/apps/
+
+## 글 쓰기
+
+- 글: `_posts/분류/날짜-제목.md`. 분류 이름은 `_data/categories.yml`에서 한글로 바꿉니다.
+- 위키 항목: `_wiki/항목 이름.md`. 머리말에 `title`, `aliases`, `field`, `summary`를 적습니다.
+- 글에서 위키 인용: `[[위상공간]]`. 항목의 다른 이름(`[[위상]]`)으로 적어도 연결됩니다. 상자로 인용하려면 `{% include wiki.html title="위상공간" %}`.
+- O/X 퀴즈: `{% include quiz.html question="…" options="O,X" answer="1" %}`.
+- 게임 · 앱 추가: `_data/apps.yml`에 항목 추가.
 
 ## 구조
 
-- `_posts/` 글
-- `_pages/` 분류·태그·방명록 등 고정 페이지
-- `apps/index.html`, `_data/apps.yml` 앱 모음 페이지와 앱 목록 (앱 추가는 `apps.yml`에 항목 추가)
-- `_data/navigation.yml` 상단 메뉴와 사이드바
-- `_layouts/`, `_includes/`, `_sass/` 테마에서 직접 고친 파일만 둠
+- `_layouts/`, `_includes/` 화면 틀 (테마 없이 직접 만든 것)
+- `assets/css/site.css` 색 · 글꼴 · 배치, `assets/js/site.js` 검색 · 위키 링크 · 수정 제안 등 화면 동작
+- `_includes/floors-figure.html` 첫 화면의 3층 그림. `python tools/iso_figure.py`로 다시 만듭니다.
+- `_pages/moved/` 예전 주소(분류 · 태그)를 새 주소로 넘기는 페이지
 
-테마는 [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes) 4.24.0을 `remote_theme`으로 불러옵니다.
+## 수정 제안이 들어오는 곳
+
+읽는 사람이 보낸 수정 제안은 이 저장소의 이슈와 풀 리퀘스트로 들어옵니다. 댓글과 방명록은 `sanne15/blogcomments` 저장소의 이슈에 쌓입니다(utterances).

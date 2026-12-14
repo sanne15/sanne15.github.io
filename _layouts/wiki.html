@@ -1,0 +1,73 @@
+---
+layout: default
+---
+{%- comment -%} 이 항목을 가리키는 표기: [[제목]], [[다른 이름]], [[제목|보이는 글]], include wiki.html title="제목" {%- endcomment -%}
+{%- assign names = page.title | split: "@@@@" -%}
+{%- if page.aliases -%}{%- assign names = names | concat: page.aliases -%}{%- endif -%}
+{%- assign n3 = 'title="' | append: page.title | append: '"' -%}
+<div class="wrap doc is-wiki">
+  <article class="doc-main">
+    <header class="doc-head">
+      <nav class="crumb" aria-label="위치">
+        <a href="{{ '/wiki/' | relative_url }}">위키</a>
+        {% if page.field %}<span aria-hidden="true">/</span><span>{{ page.field }}</span>{% endif %}
+      </nav>
+      <h1>{{ page.title | escape }}{% if page.draft_note %} <span class="badge">{{ page.draft_note }}</span>{% endif %}</h1>
+      {% if page.aliases.size > 0 %}<div class="doc-meta"><span>다른 이름: {{ page.aliases | join: ", " }}</span></div>{% endif %}
+      {% if page.summary %}<p class="doc-lede">{{ page.summary }}</p>{% endif %}
+    </header>
+    <details class="toc-fold" hidden><summary>목차</summary><nav class="toc" data-toc aria-label="목차"></nav></details>
+    <div class="prose" data-suggest data-wikilinks>
+{{ content }}
+    </div>
+
+    <section class="linked">
+      <h2>이 항목을 인용한 글</h2>
+      {%- assign hits = 0 -%}
+      <ul class="rows">
+        {% for post in site.posts %}
+          {%- assign hit = false -%}
+          {%- if post.content contains n3 -%}{%- assign hit = true -%}{%- endif -%}
+          {%- for n in names -%}
+            {%- assign a = "[[" | append: n | append: "]]" -%}
+            {%- assign b = "[[" | append: n | append: "|" -%}
+            {%- if post.content contains a or post.content contains b -%}{%- assign hit = true -%}{%- endif -%}
+          {%- endfor -%}
+          {% if hit %}
+            {%- assign hits = hits | plus: 1 -%}
+            {% include post-row.html post=post %}
+          {% endif %}
+        {% endfor %}
+      </ul>
+      {% if hits == 0 %}<p class="empty">아직 이 항목을 인용한 글이 없습니다.</p>{% endif %}
+    </section>
+
+    {%- assign rel = 0 -%}
+    {%- capture related -%}
+      {% for w in site.wiki %}{% unless w.url == page.url %}
+        {%- assign hit = false -%}
+        {%- if w.content contains n3 -%}{%- assign hit = true -%}{%- endif -%}
+        {%- for n in names -%}
+          {%- assign a = "[[" | append: n | append: "]]" -%}
+          {%- assign b = "[[" | append: n | append: "|" -%}
+          {%- if w.content contains a or w.content contains b -%}{%- assign hit = true -%}{%- endif -%}
+        {%- endfor -%}
+        {% if hit %}{%- assign rel = rel | plus: 1 -%}<li><a class="chip" href="{{ w.url | relative_url }}">{{ w.title }}</a></li>{% endif %}
+      {% endunless %}{% endfor %}
+    {%- endcapture -%}
+    {% if rel > 0 %}
+    <section class="linked">
+      <h2>이 항목을 가리키는 다른 항목</h2>
+      <ul>{{ related }}</ul>
+    </section>
+    {% endif %}
+
+    <section class="linked">
+      <h2>글에서 인용하기</h2>
+      <p class="cite-how"><code>[[{{ page.title }}]]</code> <button class="chip" type="button" data-copy="[[{{ page.title | escape }}]]">복사</button></p>
+    </section>
+
+    {% include engage.html kind="wiki" %}
+  </article>
+  <aside class="doc-side"><nav class="toc" data-toc aria-label="목차" hidden></nav></aside>
+</div>

@@ -1,41 +1,80 @@
----
----
-
-<!doctype html>
-<!--
-  Minimal Mistakes Jekyll Theme 4.24.0 by Michael Rose
-  Copyright 2013-2020 Michael Rose - mademistakes.com | @mmistakes
-  Free for personal and commercial use under the MIT license
-  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
--->
-<html lang="ko" class="no-js">
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
-
-  <body class="layout--{{ page.layout | default: layout.layout }}{% if page.classes or layout.classes %}{{ page.classes | default: layout.classes | join: ' ' | prepend: ' ' }}{% endif %}">
-    {% include_cached skip-links.html %}
-    {% include_cached masthead.html %}
-
-    <div class="initial-content">
-      {{ content }}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+{% seo %}
+{% feed_meta %}
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1721" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png' | relative_url }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32x32.png' | relative_url }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon-16x16.png' | relative_url }}">
+<link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body{% if page.floor %} class="is-{{ page.floor }}"{% endif %}>
+<a class="sr" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><polygon class="cb-t" points="16,3 28,10 16,17 4,10"/><polygon class="cb-l" points="4,10 16,17 16,30 4,23"/><polygon class="cb-r" points="28,10 16,17 16,30 28,23"/></svg>
+      <span>{{ site.title }}</span>
+    </a>
+    <nav class="floors-nav" aria-label="층">
+      {% for f in site.data.floors %}<a class="is-{{ f.key }}" href="{{ f.url | relative_url }}"{% if page.floor == f.key %} aria-current="true"{% endif %}>{{ f.name }}</a>{% endfor %}
+    </nav>
+    <div class="head-tools">
+      <button class="tool" type="button" data-search-open aria-label="검색">{% include icon.html name="search" %}<span class="tool-label">검색</span><kbd>/</kbd></button>
+      <button class="tool tool-icon" type="button" data-theme-toggle aria-label="밝은 화면과 어두운 화면 바꾸기">{% include icon.html name="sun" %}{% include icon.html name="moon" %}</button>
     </div>
+  </div>
+</header>
 
-    {% if site.search == true %}
-      <div class="search-content">
-        {% include_cached search/search_form.html %}
-      </div>
-    {% endif %}
+<main id="main">
+{{ content }}
+</main>
 
-    <div id="footer" class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include_cached footer.html %}
-      </footer>
-    </div>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <p>© {{ site.time | date: "%Y" }} {{ site.author.name }}. 글과 위키는 누구나 수정을 제안할 수 있습니다.</p>
+    <nav class="foot-links" aria-label="그 밖의 페이지">
+      <a href="{{ site.links.about | relative_url }}">소개</a>
+      <a href="{{ site.links.guestbook | relative_url }}">방명록</a>
+      <a href="{{ site.links.ctee }}" target="_blank" rel="noopener">크티</a>
+      <a href="{{ site.links.github }}" target="_blank" rel="noopener">GitHub</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      <a href="{{ '/terms/' | relative_url }}">약관</a>
+    </nav>
+  </div>
+</footer>
 
-    {% include scripts.html %}
+<dialog class="search" id="search" aria-label="검색">
+  <div class="search-bar">
+    {% include icon.html name="search" %}
+    <input type="search" placeholder="글, 위키 항목, 게임 찾기" autocomplete="off" spellcheck="false" aria-label="검색어">
+    <button class="tool" type="button" data-search-close>닫기</button>
+  </div>
+  <ul class="search-list" role="listbox"></ul>
+  <p class="search-none" hidden>찾는 내용이 없습니다. 다른 낱말로 찾아보십시오.</p>
+</dialog>
 
-  </body>
+<script>
+window.SITE = {
+  base: {{ site.baseurl | jsonify }},
+  repo: {{ site.source_repo | jsonify }},
+  branch: {{ site.source_branch | jsonify }},
+  wikiIndex: {{ '/wiki/index.json' | relative_url | jsonify }},
+  searchIndex: {{ '/search.json' | relative_url | jsonify }},
+  page: { title: {{ page.title | default: site.title | jsonify }}, url: {{ page.url | absolute_url | jsonify }} }
+};
+</script>
+<script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{% if page.collection or page.math %}{% include mathjax.html %}{% endif %}
+{% if page.collection == "posts" %}<script src="{{ '/assets/js/quiz.js' | relative_url }}" defer></script>{% endif %}
+</body>
 </html>

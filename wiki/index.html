@@ -1,0 +1,64 @@
+---
+layout: default
+title: 위키
+floor: wiki
+description: 글에서 인용하는 수학 · 정보과학 개념 사전.
+---
+{%- assign src = "https://github.com/" | append: site.source_repo -%}
+{%- capture tpl -%}---
+title: 항목 이름
+aliases: []
+field: 분야
+summary: 한 문장 풀이
+---
+
+여기에 내용을 적어 주십시오.
+{%- endcapture -%}
+<div class="wrap is-wiki">
+  <header class="page-head">
+    <h1><span class="fl-no">2F</span>위키</h1>
+    <p>글에 나오는 개념을 한 항목씩 정리한 사전입니다. 글에서 점선 밑줄이 그어진 낱말을 누르면 이곳의 항목이 열립니다.</p>
+    <div class="page-tools">
+      <label class="field">{% include icon.html name="search" %}<span class="sr">항목 찾기</span><input type="search" placeholder="항목 찾기" data-term-filter autocomplete="off"></label>
+      <a class="btn btn-fix" href="{{ src }}/new/{{ site.source_branch }}/_wiki?filename={{ '새 항목.md' | url_encode }}&amp;value={{ tpl | url_encode }}" target="_blank" rel="noopener">{% include icon.html name="plus" %}새 항목 제안</a>
+    </div>
+  </header>
+
+  <div class="with-side">
+    <div>
+      {% assign fields = site.wiki | group_by: "field" | sort: "name" %}
+      {% for g in fields %}
+      <section data-group>
+        <h2 class="year">{{ g.name | default: "분야 없음" }}</h2>
+        <dl class="terms">
+          {% assign items = g.items | sort: "title" %}
+          {% for w in items %}
+          <div class="term" data-term="{{ w.title | escape }} {{ w.aliases | join: ' ' | escape }} {{ w.summary | escape }}">
+            <dt><a href="{{ w.url | relative_url }}">{{ w.title }}</a>{% if w.aliases.size > 0 %}<small>{{ w.aliases | join: ", " }}</small>{% endif %}</dt>
+            <dd>{{ w.summary }}</dd>
+          </div>
+          {% endfor %}
+        </dl>
+      </section>
+      {% endfor %}
+      <p class="empty" data-empty hidden>찾는 항목이 없습니다. 「새 항목 제안」으로 직접 써서 보내실 수 있습니다.</p>
+    </div>
+
+    <aside>
+      <div class="side-box">
+        <h2>글에서 인용하는 법</h2>
+        <p>글 원문에 <code>[[위상공간]]</code>처럼 적으면 항목으로 연결되고, 읽는 사람은 그 자리에서 풀이를 미리 볼 수 있습니다.</p>
+        <p>항목의 다른 이름으로 적어도 됩니다. <code>[[위상]]</code>은 「위상공간」으로 이어집니다.</p>
+        <p>아직 없는 항목은 빨간 점선으로 보이고, 누르면 새 항목을 제안할 수 있습니다.</p>
+      </div>
+      <div class="side-box">
+        <h2>항목을 고치려면</h2>
+        <p>각 항목 끝의 「원문 편집해서 제안」을 누르십시오. 고친 기록도 같은 곳에서 볼 수 있습니다.</p>
+      </div>
+      <div class="side-box side-soon">
+        <h2>준비 중</h2>
+        <p>항목 사이의 연결을 한눈에 보는 그래프, 깃허브 계정 없이 보내는 편집 제안.</p>
+      </div>
+    </aside>
+  </div>
+</div>

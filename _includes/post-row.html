@@ -1,0 +1,9 @@
+{%- assign post = include.post -%}
+{%- assign c = post.categories | first -%}
+<li data-cat="{{ c | escape }}">
+  <a class="row" href="{{ post.url | relative_url }}">
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+    <span class="r-title">{{ post.title | escape }}{% if post.excerpt %}<span class="r-sub">{{ post.excerpt | strip_html | strip_newlines | truncate: 90 }}</span>{% endif %}</span>
+    <span class="cat">{{ site.data.categories[c].label | default: c }}</span>
+  </a>
+</li>

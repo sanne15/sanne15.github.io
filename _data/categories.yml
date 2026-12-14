@@ -1,0 +1,6 @@
+# 글의 categories 값 → 화면에 보이는 이름
+topology:  { label: 위상수학 }
+algorithm: { label: 알고리즘 }
+dev:       { label: 개발 }
+Discord:   { label: 디스코드 봇 }
+notice:    { label: 공지 }

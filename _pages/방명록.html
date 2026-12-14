@@ -1,13 +1,14 @@
 ---
-layout: archive
+layout: default
 title: "방명록"
 permalink: /방명록/
-author_profile: true
 ---
-<script src="https://utteranc.es/client.js"
-                repo="sanne15/blogcomments"
-                issue-term="pathname"
-                theme="github-light"
-                crossorigin="anonymous"
-                async>
-</script>
+<div class="wrap doc">
+  <article class="doc-main">
+    <header class="doc-head">
+      <h1>방명록</h1>
+      <p class="doc-lede">다녀간 흔적이나 건의를 남겨 주십시오. 깃허브 계정으로 적을 수 있습니다.</p>
+    </header>
+    {% include comments.html title="남긴 글" %}
+  </article>
+</div>

@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<div class="wrap doc">
+  <article class="doc-main">
+    <header class="doc-head">
+      <h1>{{ page.title | escape }}</h1>
+      {% if page.lede %}<p class="doc-lede">{{ page.lede }}</p>{% endif %}
+    </header>
+    <div class="prose">
+{{ content }}
+    </div>
+  </article>
+</div>

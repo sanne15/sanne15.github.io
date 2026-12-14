@@ -1,0 +1,13 @@
+{%- comment -%}
+  위키 항목을 글 안에 상자로 인용한다.
+    쓰는 법: include wiki.html title="위상공간"
+{%- endcomment -%}
+{%- assign w = site.wiki | where: "title", include.title | first -%}
+{%- if w -%}
+<aside class="cite" data-wiki-title="{{ w.title | escape }}">
+  <p class="cite-term"><a href="{{ w.url | relative_url }}">{{ w.title }}</a><span>위키에서 인용</span></p>
+  <p>{{ w.summary }}</p>
+</aside>
+{%- else -%}
+<aside class="cite"><p>위키에 「{{ include.title }}」 항목이 아직 없습니다.</p></aside>
+{%- endif -%}

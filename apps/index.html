@@ -1,194 +1,28 @@
 ---
-layout: none
+layout: default
+title: 게임과 도구
 permalink: /apps/
-title: "루딘의 앱 모음"
-sitemap: true
+floor: game
+description: 루딘이 직접 만든 웹게임과 도구를 한곳에 모았습니다.
 ---
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>루딘의 앱 모음</title>
-<meta name="description" content="루딘이 직접 만든 웹게임과 도구를 한곳에 모았습니다.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="루딘의 앱 모음">
-<meta property="og:description" content="루딘이 직접 만든 웹게임과 도구를 한곳에 모았습니다.">
-<meta property="og:url" content="{{ site.url }}/apps/">
-<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f5f2ec" media="(prefers-color-scheme: light)">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>
-:root{
-  --bg:#101114; --panel:#17191e; --line:#262a31; --text:#eceae6; --dim:#9a9ca3; --faint:#6b6e76;
-  --radius:20px;
-  color-scheme:dark;
-}
-@media (prefers-color-scheme: light){
-  :root{ --bg:#f5f2ec; --panel:#fffdf9; --line:#e3ded4; --text:#1b1c1f; --dim:#62646b; --faint:#8d8f96; color-scheme:light; }
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0; background:var(--bg); color:var(--text);
-  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
-  line-height:1.6; word-break:keep-all; -webkit-font-smoothing:antialiased;
-}
-a{color:inherit; text-decoration:none}
-.wrap{max-width:1080px; margin:0 auto; padding:0 20px calc(48px + env(safe-area-inset-bottom))}
-
-.top{display:flex; justify-content:space-between; align-items:center; padding:20px 0; font-size:14px; color:var(--dim)}
-.top a:hover{color:var(--text)}
-.mark{font-weight:700; letter-spacing:.14em; color:var(--text)}
-
-.hero{padding:44px 0 32px}
-.hero h1{margin:0; font-size:clamp(34px,8vw,64px); line-height:1.12; font-weight:800; letter-spacing:-.03em}
-.hero p{margin:16px 0 0; max-width:34em; color:var(--dim); font-size:clamp(15px,2.4vw,18px)}
-.count{display:inline-block; margin-top:22px; font-size:13px; color:var(--faint); font-variant-numeric:tabular-nums}
-
-.filters{display:flex; gap:8px; flex-wrap:wrap; padding:8px 0 20px}
-.filters button{
-  font:inherit; font-size:14px; padding:7px 15px; border-radius:999px; cursor:pointer;
-  background:transparent; color:var(--dim); border:1px solid var(--line);
-}
-.filters button[aria-pressed="true"]{background:var(--text); color:var(--bg); border-color:var(--text); font-weight:600}
-
-.grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); list-style:none; margin:0; padding:0}
-.card{
-  --c:#888;
-  position:relative; display:flex; flex-direction:column; height:100%;
-  padding:22px; border-radius:var(--radius); background:var(--panel); border:1px solid var(--line);
-  transition:transform .18s ease, border-color .18s ease;
-}
-.card:hover,.card:focus-visible{transform:translateY(-3px); border-color:var(--c); outline:none}
-.card:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 35%,transparent)}
-.head{display:flex; gap:14px; align-items:center}
-.tile{
-  flex:none; width:60px; height:60px; border-radius:16px; overflow:hidden;
-  display:grid; place-items:center; background:var(--c); color:#fff;
-  font-size:30px; font-weight:700; line-height:1;
-  font-family:"Noto Serif KR","Hiragino Mincho ProN","Yu Mincho",serif;
-}
-.tile img{width:100%; height:100%; object-fit:cover; display:block}
-.name{margin:0; font-size:21px; font-weight:700; letter-spacing:-.01em; line-height:1.25}
-.reading{margin:2px 0 0; font-size:13px; color:var(--faint)}
-.tile img.px{image-rendering:pixelated}
-.tagline{margin:18px 0 0; font-size:17px; font-weight:700; letter-spacing:-.01em; line-height:1.4}
-.summary{margin:8px 0 0; font-size:14.5px; color:var(--dim)}
-.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:16px 0 0; padding:12px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
-.stats div{display:flex; flex-direction:column-reverse}
-.stats dt{font-size:12px; color:var(--faint)}
-.stats dd{margin:0; font-size:20px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-.02em; color:var(--c)}
-.tags{margin:14px 0 0; display:flex; flex-wrap:wrap; gap:4px 10px; font-size:12.5px; color:var(--faint)}
-.tags span::before{content:"#"; opacity:.6}
-.points{margin:14px 0 0; padding:0; list-style:none; color:var(--dim); font-size:14px}
-.points li{position:relative; padding-left:14px; margin-top:4px}
-.points li::before{content:""; position:absolute; left:0; top:.68em; width:5px; height:5px; border-radius:50%; background:var(--c)}
-.foot{margin-top:auto; padding-top:20px; display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--faint)}
-.meta{display:flex; gap:6px; flex-wrap:wrap; align-items:center}
-.pill{padding:3px 9px; border-radius:999px; border:1px solid var(--line); white-space:nowrap}
-.pill.live{color:var(--c); border-color:color-mix(in srgb,var(--c) 45%,transparent)}
-.go{font-weight:600; color:var(--text); white-space:nowrap}
-.card:hover .go{color:var(--c)}
-.empty{display:none; padding:40px 0; color:var(--dim); text-align:center}
-
-.more{margin-top:40px; padding-top:24px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:10px 22px; justify-content:space-between; font-size:14px; color:var(--dim)}
-.links{display:flex; gap:18px; flex-wrap:wrap}
-.links a{text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--line)}
-.links a:hover{color:var(--text); text-decoration-color:currentColor}
-@media (prefers-reduced-motion: reduce){ .card{transition:none} .card:hover{transform:none} }
-</style>
-</head>
-<body>
-<div class="wrap">
-  <nav class="top">
-    <span class="mark">RUDIN</span>
-    <a href="/">블로그로 가기 →</a>
-  </nav>
-
-  <header class="hero">
-    <h1>직접 만든 앱을<br>한곳에 모았습니다.</h1>
-    <p>루딘이 만들고 있는 웹게임과 도구입니다. 모두 브라우저에서 바로 열리고, 설치 없이 무료로 쓸 수 있습니다.</p>
-    <span class="count">앱 {{ site.data.apps | size }}개</span>
+<div class="wrap is-game" data-filter>
+  <header class="page-head">
+    <h1><span class="fl-no">1F</span>게임과 도구</h1>
+    <p>직접 만든 웹게임과 도구입니다. 모두 브라우저에서 바로 열리고, 설치 없이 무료로 쓸 수 있습니다.</p>
+    <div class="page-tools">
+      <div class="chips" role="group" aria-label="분류">
+        <button class="chip" type="button" data-value="" aria-pressed="true">전체 <small>{{ site.data.apps.size }}</small></button>
+        {% assign cats = site.data.apps | map: "category" | uniq %}
+        {% for c in cats %}<button class="chip" type="button" data-value="{{ c | escape }}" aria-pressed="false">{{ c | escape }}</button>
+        {% endfor %}
+      </div>
+    </div>
   </header>
-
-  {% assign cats = site.data.apps | map: "category" | uniq %}
-  <div class="filters" role="group" aria-label="분류">
-    <button type="button" data-cat="" aria-pressed="true">전체</button>
-    {% for c in cats %}<button type="button" data-cat="{{ c | escape }}" aria-pressed="false">{{ c | escape }}</button>
-    {% endfor %}
-  </div>
-
-  <ul class="grid" id="apps">
-    {% for app in site.data.apps %}
-    <li data-cat="{{ app.category | escape }}">
-      <a class="card" href="{{ app.url }}" target="_blank" rel="noopener" style="--c:{{ app.color | default: '#888' }}">
-        <div class="head">
-          <div class="tile" aria-hidden="true">{% if app.icon %}<img src="{{ app.icon }}" alt="" loading="lazy"{% if app.pixel %} class="px"{% endif %}>{% else %}{{ app.glyph | default: "·" }}{% endif %}</div>
-          <div>
-            <h2 class="name">{{ app.name | escape }}</h2>
-            {% if app.reading %}<p class="reading">{{ app.reading | escape }}</p>{% endif %}
-          </div>
-        </div>
-        {% if app.tagline %}<p class="tagline">{{ app.tagline | escape }}</p>{% endif %}
-        <p class="summary">{{ app.summary | escape }}</p>
-        {% if app.stats and app.stats.size > 0 %}
-        <dl class="stats">
-          {% for s in app.stats %}<div><dt>{{ s.label | escape }}</dt><dd>{{ s.n | escape }}</dd></div>
-          {% endfor %}
-        </dl>
-        {% endif %}
-        {% if app.points and app.points.size > 0 %}
-        <ul class="points">
-          {% for p in app.points %}<li>{{ p | escape }}</li>
-          {% endfor %}
-        </ul>
-        {% endif %}
-        {% if app.tags and app.tags.size > 0 %}
-        <p class="tags">{% for t in app.tags %}<span>{{ t | escape }}</span>{% endfor %}</p>
-        {% endif %}
-        <div class="foot">
-          <span class="meta">
-            <span class="pill{% if app.status == '운영 중' %} live{% endif %}">{{ app.status | escape }}</span>
-            <span class="pill">{{ app.category | escape }}</span>
-            {% if app.since and app.since != "" %}<span>{{ app.since }}~</span>{% endif %}
-          </span>
-          <span class="go">열기 ↗</span>
-        </div>
-      </a>
-    </li>
-    {% endfor %}
-  </ul>
-  <p class="empty" id="empty">이 분류에는 아직 앱이 없습니다.</p>
-
-  <footer class="more">
-    <span>새 앱과 업데이트 소식은 크티에 올립니다.</span>
-    <span class="links">
-      <a href="https://ctee.kr/place/rudin25" target="_blank" rel="noopener">크티 · 루딘</a>
-      <a href="https://github.com/sanne15" target="_blank" rel="noopener">GitHub</a>
-      <a href="/">블로그</a>
-    </span>
-  </footer>
+  <section data-group>
+    <ul class="tiles">
+      {% for app in site.data.apps %}<li data-cat="{{ app.category | escape }}">{% include app-tile.html app=app full=true %}</li>{% endfor %}
+    </ul>
+  </section>
+  <p class="empty" data-empty hidden>이 분류에는 아직 앱이 없습니다.</p>
+  <div class="band-foot" style="padding:1.5rem 0 3rem"><span>새 앱과 업데이트 소식은 <a class="more" href="{{ site.links.ctee }}" target="_blank" rel="noopener">크티</a>에 올립니다.</span></div>
 </div>
-<script>
-(function(){
-  var buttons = document.querySelectorAll('.filters button');
-  var items = document.querySelectorAll('#apps > li');
-  var empty = document.getElementById('empty');
-  buttons.forEach(function(b){
-    b.addEventListener('click', function(){
-      var cat = b.dataset.cat, shown = 0;
-      buttons.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      items.forEach(function(li){
-        var on = !cat || li.dataset.cat === cat;
-        li.hidden = !on; if (on) shown++;
-      });
-      empty.style.display = shown ? 'none' : 'block';
-    });
-  });
-})();
-</script>
-</body>
-</html>

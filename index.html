@@ -1,18 +1,92 @@
 ---
-excerpt : " 팔 걷어올리고 근성으로 하는 개발 공부 "
-layout: archive
-sidebar_main: true
-author_profile: true
-entries_layout: grid
-header:
-    overlay_image: https://images.unsplash.com/photo-1727210348438-7f3bae35402a?q=80&w=1928&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-    overlay_filter: 0.1 # same as adding an opacity of 0.5 to a black background
-    caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
+layout: default
 ---
+{%- assign src = "https://github.com/" | append: site.source_repo -%}
+<div class="wrap">
 
-<div class="grid__wrapper">
-    {% for post in paginator.posts %}
-    {% include archive-single.html type="grid" %}
-    {% endfor %}
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>읽고, 고치고,<br>놀다 가는 블로그</h1>
+      <p class="lede">수학과 정보과학 글은 3층에, 글에서 인용하는 개념은 2층 위키에, 직접 만든 웹게임은 1층에 있습니다. 틀린 곳이 보이면 어느 층에서든 수정을 제안하실 수 있습니다.</p>
+      <ul class="guide" aria-label="층별 안내">
+        {% for f in site.data.floors %}
+        <li class="is-{{ f.key }}" data-floor="{{ f.key }}">
+          <a href="{{ f.url | relative_url }}">
+            <span class="g-f">{{ f.floor }}</span>
+            <span class="g-n">{{ f.name }}</span>
+            <span class="g-d">{{ f.about }} {% case f.key %}{% when "blog" %}{{ site.posts.size }}편{% when "wiki" %}{{ site.wiki.size }}개{% when "game" %}{{ site.data.apps.size }}개{% endcase %}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
     </div>
-    {% include paginator.html %} 
+    <div class="hero-fig">{% include floors-figure.html %}</div>
+  </section>
+
+  <section class="band is-blog" aria-labelledby="h-blog">
+    <div class="band-head">
+      <span class="fl-no">3F</span>
+      <h2 id="h-blog">최근 글</h2>
+      <p>수학과 정보과학을 공부하며 정리한 글입니다.</p>
+    </div>
+    <ul class="rows">
+      {% for post in site.posts limit: 5 %}{% include post-row.html post=post %}{% endfor %}
+    </ul>
+    <div class="band-foot"><a class="more" href="{{ '/blog/' | relative_url }}">글 {{ site.posts.size }}편 모두 보기</a></div>
+  </section>
+
+  <section class="band is-wiki" aria-labelledby="h-wiki">
+    <div class="band-head">
+      <span class="fl-no">2F</span>
+      <h2 id="h-wiki">위키 항목</h2>
+      <p>글에 나오는 개념을 한 항목씩 정리합니다. 글에서는 점선 밑줄로 연결됩니다.</p>
+    </div>
+    <dl class="terms">
+      {% assign entries = site.wiki | sort: "title" %}
+      {% for w in entries limit: 6 %}
+      <div class="term">
+        <dt><a href="{{ w.url | relative_url }}">{{ w.title }}</a><small>{{ w.field }}</small></dt>
+        <dd>{{ w.summary }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+    <div class="band-foot"><a class="more" href="{{ '/wiki/' | relative_url }}">위키 전체 보기</a></div>
+  </section>
+
+  <section class="band is-game" aria-labelledby="h-game">
+    <div class="band-head">
+      <span class="fl-no">1F</span>
+      <h2 id="h-game">게임과 도구</h2>
+      <p>직접 만든 웹게임과 도구입니다. 브라우저에서 바로 열립니다.</p>
+    </div>
+    <ul class="tiles">
+      {% for app in site.data.apps %}<li>{% include app-tile.html app=app %}</li>{% endfor %}
+    </ul>
+    <div class="band-foot"><a class="more" href="{{ '/apps/' | relative_url }}">자세히 보기</a></div>
+  </section>
+
+  <section class="band" aria-labelledby="h-fix">
+    <div class="band-head">
+      <h2 id="h-fix">읽다가 고칠 수 있습니다</h2>
+      <p>댓글 말고도, 글과 위키를 직접 고쳐 달라고 보낼 수 있습니다.</p>
+    </div>
+    <ul class="ways">
+      <li>
+        <h3>문장을 골라 제안</h3>
+        <p>글에서 고칠 부분을 드래그하면 제안 단추가 뜹니다. 아래 문장으로 해 보십시오.</p>
+        <p class="try" data-suggest data-demo>이 문장을 드래그하면 수정 제안 단추가 <s>뜸니다</s>.</p>
+      </li>
+      <li>
+        <h3>원문을 직접 편집</h3>
+        <p>글과 위키 항목 끝의 「원문 편집해서 제안」을 누르면 깃허브에서 바로 고쳐 보낼 수 있습니다. 확인한 뒤 반영합니다.</p>
+        <a class="btn btn-quiet" href="{{ src }}" target="_blank" rel="noopener">원문 저장소 보기</a>
+      </li>
+      <li>
+        <h3>위키에 새 항목 제안</h3>
+        <p>위키에 없는 개념은 글에서 빨간 점선으로 보입니다. 누르면 새 항목을 써서 보낼 수 있습니다.</p>
+        <a class="btn btn-quiet" href="{{ '/wiki/' | relative_url }}">위키로 가기</a>
+      </li>
+    </ul>
+  </section>
+
+</div>

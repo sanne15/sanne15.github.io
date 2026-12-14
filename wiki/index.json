@@ -1,0 +1,5 @@
+---
+layout: null
+sitemap: false
+---
+[{% for w in site.wiki %}{"t":{{ w.title | jsonify }},"a":{{ w.aliases | jsonify }},"u":{{ w.url | relative_url | jsonify }},"s":{{ w.summary | jsonify }},"f":{{ w.field | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]

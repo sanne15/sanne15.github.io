@@ -1,0 +1,32 @@
+---
+layout: default
+title: 블로그
+floor: blog
+description: 수학과 정보과학을 공부하며 쓴 글 모음.
+---
+<div class="wrap is-blog" data-filter>
+  <header class="page-head">
+    <h1><span class="fl-no">3F</span>블로그</h1>
+    <p>수학과 정보과학을 공부하며 정리한 글입니다. 틀린 곳은 글 안에서 바로 수정을 제안하실 수 있습니다.</p>
+    <div class="page-tools">
+      <div class="chips" role="group" aria-label="분류">
+        <button class="chip" type="button" data-value="" aria-pressed="true">전체 <small>{{ site.posts.size }}</small></button>
+        {% for c in site.data.categories %}{% assign key = c[0] %}{% assign n = site.categories[key].size %}
+        {% if n > 0 %}<button class="chip" type="button" data-value="{{ key | escape }}" aria-pressed="false">{{ c[1].label }} <small>{{ n }}</small></button>{% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </header>
+
+  {% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+  {% for y in years %}
+  <section data-group>
+    <h2 class="year">{{ y.name }}</h2>
+    <ul class="rows">
+      {% for post in y.items %}{% include post-row.html post=post %}{% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+  <p class="empty" data-empty hidden>이 분류에는 아직 글이 없습니다.</p>
+  <p style="height:2.5rem"></p>
+</div>

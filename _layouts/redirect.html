@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>옮겨진 페이지</title>
+<link rel="canonical" href="{{ page.to | absolute_url }}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ page.to | relative_url }}">
+<script>location.replace({{ page.to | relative_url | jsonify }});</script>
+</head>
+<body><p>이 페이지는 <a href="{{ page.to | relative_url }}">새 주소</a>로 옮겼습니다.</p></body>
+</html>
