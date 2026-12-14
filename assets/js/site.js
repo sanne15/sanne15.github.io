@@ -156,8 +156,7 @@
     return wikiReady;
   }
   function newWikiUrl(name) {
-    var tpl = '---\ntitle: ' + name + '\naliases: []\nfield: \nsummary: \n---\n\n여기에 내용을 적어 주십시오.\n';
-    return GH + '/new/' + SITE.branch + '/_wiki?filename=' + encodeURIComponent(name + '.md') + '&value=' + encodeURIComponent(tpl);
+    return SITE.write + '?new=wiki&title=' + encodeURIComponent(name);
   }
   var pop = null, popTimer;
   function hidePop() { if (pop) { pop.remove(); pop = null; } }
@@ -173,7 +172,7 @@
     } else {
       pop.appendChild(el('b', {}, link.dataset.wiki));
       pop.appendChild(el('p', {}, '위키에 아직 없는 항목입니다. 직접 써서 보내 주실 수 있습니다.'));
-      pop.appendChild(el('a', { href: link.href, target: '_blank', rel: 'noopener' }, '새 항목 제안하기'));
+      pop.appendChild(el('a', { href: link.href }, '새 항목 제안하기'));
     }
     document.body.appendChild(pop);
     if (!sheet) {
@@ -218,7 +217,6 @@
           var name = m[1].trim(), w = map[name.toLowerCase()];
           var a = el('a', { class: 'wikilink' + (w ? '' : ' missing'), href: w ? w.u : newWikiUrl(name) }, (m[2] || name).trim());
           a.dataset.wiki = name; a._wiki = w || null;
-          if (!w) { a.target = '_blank'; a.rel = 'noopener'; }
           if (w) cited[w.t] = w;
           wireWikiLink(a);
           frag.appendChild(a);
@@ -246,10 +244,7 @@
     return SITE.page.url.split('#')[0] + '#:~:text=' + directive;
   }
   function suggestUrl(text) {
-    var body = '**어디**: [' + SITE.page.title + '](' + fragmentUrl(text) + ')\n\n' +
-      '**고칠 부분**\n> ' + text.replace(/\n+/g, '\n> ') + '\n\n' +
-      '**이렇게 고치면 좋겠습니다**\n\n';
-    return GH + '/issues/new?title=' + encodeURIComponent('[수정 제안] ' + SITE.page.title) + '&body=' + encodeURIComponent(body);
+    return SITE.write + '?path=' + encodeURIComponent(SITE.page.path) + '&find=' + encodeURIComponent(text.slice(0, 200));
   }
   function onSelect() {
     var s = window.getSelection();
@@ -271,10 +266,11 @@
     };
     add('수정 제안', 'sp-fix', function () {
       if (demo) return toast('연습용 문장입니다. 글에서는 여기서 제안 창이 열립니다.');
-      window.open(suggestUrl(text), '_blank', 'noopener');
+      if (!SITE.page.path) return toast('이 페이지는 편집기로 고칠 수 없습니다.');
+      location.href = suggestUrl(text);
     });
     if (!demo && text.length <= 30 && text.indexOf('\n') === -1) {
-      add('위키 항목 제안', '', function () { window.open(newWikiUrl(text), '_blank', 'noopener'); });
+      add('위키 항목 제안', '', function () { location.href = newWikiUrl(text); });
     }
     add('인용 링크 복사', '', function () { copy(fragmentUrl(text), '이 문장으로 바로 가는 링크를 복사했습니다.'); });
     document.body.appendChild(sel);

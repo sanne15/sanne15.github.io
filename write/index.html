@@ -1,0 +1,82 @@
+---
+layout: default
+title: 편집기
+permalink: /write/
+math: true
+sitemap: false
+---
+<div class="wrap ed" id="editor" hidden>
+  <header class="ed-head">
+    <div>
+      <h1 id="ed-title">편집기</h1>
+      <p class="ed-path" id="ed-path"></p>
+    </div>
+    <div class="ed-acts">
+      <button class="btn btn-quiet ed-only-narrow" type="button" id="ed-toggle">미리보기</button>
+      <button class="btn btn-quiet" type="button" id="ed-diff-btn">바뀐 곳 보기</button>
+      <button class="btn btn-fix" type="button" id="ed-suggest">제안 보내기</button>
+      <button class="btn" type="button" id="ed-publish" hidden>발행</button>
+    </div>
+  </header>
+
+  <form class="ed-form" id="ed-form" hidden onsubmit="return false">
+    <label class="ed-f ed-f-wide"><span>제목</span><input name="title" required autocomplete="off"></label>
+    <label class="ed-f" data-for="post"><span>분류</span>
+      <select name="category">{% for c in site.data.categories %}<option value="{{ c[0] | escape }}">{{ c[1].label }}</option>{% endfor %}</select>
+    </label>
+    <label class="ed-f" data-for="post"><span>날짜</span><input name="date" type="date"></label>
+    <label class="ed-f" data-for="post"><span>태그 (쉼표로 구분)</span><input name="tags" autocomplete="off"></label>
+    <label class="ed-f ed-f-wide" data-for="post"><span>한 줄 소개</span><input name="excerpt" autocomplete="off"></label>
+    <label class="ed-f" data-for="wiki"><span>분야</span><input name="field" autocomplete="off" placeholder="위상수학"></label>
+    <label class="ed-f" data-for="wiki"><span>다른 이름 (쉼표로 구분)</span><input name="aliases" autocomplete="off"></label>
+    <label class="ed-f ed-f-wide" data-for="wiki"><span>한 문장 풀이</span><input name="summary" autocomplete="off"></label>
+  </form>
+
+  <div class="ed-bar" role="toolbar" aria-label="서식">
+    <button type="button" data-wrap="**|**" title="굵게"><b>가</b></button>
+    <button type="button" data-line="## " title="제목">제목</button>
+    <button type="button" data-wrap="[|](주소)" title="링크">링크</button>
+    <button type="button" data-wrap="$|$" title="글 안 수식">$x$</button>
+    <button type="button" data-block="$$\n|\n$$" title="수식 줄">$$</button>
+    <button type="button" data-wrap="`|`" title="코드">코드</button>
+    <button type="button" data-block="```\n|\n```" title="코드 상자">코드 상자</button>
+    <button type="button" data-wrap="[[|]]" title="위키 항목 인용">[[위키]]</button>
+    <button type="button" data-after="\n{: .notice--info}" title="정의·알림 상자">상자</button>
+    <button type="button" data-block='{% raw %}{% include quiz.html question="|" options="O,X" answer="1" %}{% endraw %}' title="O/X 퀴즈">퀴즈</button>
+  </div>
+
+  <div class="ed-panes" id="ed-panes">
+    <textarea id="ed-text" spellcheck="false" aria-label="원문" placeholder="여기에 씁니다. 마크다운과 수식($…$)을 쓸 수 있습니다."></textarea>
+    <div class="ed-preview"><div class="prose" id="ed-preview"></div><p class="ed-note">미리보기는 실제 화면과 조금 다를 수 있습니다.</p></div>
+  </div>
+  <p class="ed-status" id="ed-status" role="status"></p>
+
+  <dialog class="ed-dlg" id="ed-diff"><h2>바뀐 곳</h2><div class="ed-difflist" id="ed-difflist"></div><div class="ed-dlg-acts"><button class="btn" type="button" data-close>닫기</button></div></dialog>
+
+  <dialog class="ed-dlg" id="ed-send">
+    <h2>수정 제안 보내기</h2>
+    <p id="ed-send-sum"></p>
+    <label class="ed-f"><span>이름 (비워 두어도 됩니다)</span><input id="ed-name" maxlength="40" autocomplete="nickname"></label>
+    <label class="ed-f"><span>무엇을 왜 고쳤는지</span><textarea id="ed-why" rows="3" maxlength="2000"></textarea></label>
+    <p class="ed-note" id="ed-send-how"></p>
+    <div class="ed-dlg-acts"><button class="btn btn-quiet" type="button" data-close>취소</button><button class="btn btn-fix" type="button" id="ed-send-go">보내기</button></div>
+  </dialog>
+
+  <details class="ed-owner" id="ed-owner">
+    <summary>사이트 주인 설정</summary>
+    <p class="ed-note">아래 값은 이 기기의 브라우저에만 저장됩니다. 깃허브 토큰은 이 저장소 하나에 Contents 읽기·쓰기 권한만 준 fine-grained 토큰을 쓰십시오. 공용 기기에서는 넣지 마십시오.</p>
+    <label class="ed-f"><span>깃허브 토큰 (발행용)</span><input id="ed-token" type="password" autocomplete="off"></label>
+    <label class="ed-f" id="ed-key-row"><span>제안함 관리 열쇠</span><input id="ed-key" type="password" autocomplete="off"></label>
+    <div class="ed-dlg-acts"><button class="btn" type="button" id="ed-owner-save">저장</button><button class="btn btn-quiet" type="button" id="ed-owner-clear">지우기</button></div>
+    <section id="ed-inbox" hidden><h2>받은 제안</h2><ul class="rows" id="ed-inbox-list"></ul><p class="empty" id="ed-inbox-empty" hidden>열려 있는 제안이 없습니다.</p></section>
+  </details>
+</div>
+<noscript><div class="wrap"><p class="empty">편집기는 자바스크립트를 켜야 쓸 수 있습니다.</p></div></noscript>
+<script>
+window.EDITOR = {
+  api: {{ site.suggest_api | default: "" | jsonify }},
+  today: {{ site.time | date: "%Y-%m-%d" | jsonify }}
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" defer></script>
+<script src="{{ '/assets/js/editor.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

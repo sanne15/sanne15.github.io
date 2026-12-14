@@ -45,6 +45,7 @@
     <nav class="foot-links" aria-label="그 밖의 페이지">
       <a href="{{ site.links.about | relative_url }}">소개</a>
       <a href="{{ site.links.guestbook | relative_url }}">방명록</a>
+      <a href="{{ '/write/' | relative_url }}">글쓰기</a>
       <a href="{{ site.links.ctee }}" target="_blank" rel="noopener">크티</a>
       <a href="{{ site.links.github }}" target="_blank" rel="noopener">GitHub</a>
       <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
@@ -70,7 +71,8 @@ window.SITE = {
   branch: {{ site.source_branch | jsonify }},
   wikiIndex: {{ '/wiki/index.json' | relative_url | jsonify }},
   searchIndex: {{ '/search.json' | relative_url | jsonify }},
-  page: { title: {{ page.title | default: site.title | jsonify }}, url: {{ page.url | absolute_url | jsonify }} }
+  write: {{ '/write/' | relative_url | jsonify }},
+  page: { title: {{ page.title | default: site.title | jsonify }}, url: {{ page.url | absolute_url | jsonify }}, path: {% if page.collection %}{{ page.path | jsonify }}{% else %}null{% endif %} }
 };
 </script>
 <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

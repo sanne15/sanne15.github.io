@@ -494,3 +494,50 @@ button { font: inherit; color: inherit; }
   .floors-fig .tag { display: none; }
   .hero-fig { transform: translateX(6.8%); max-width: 21rem; }
 }
+
+/* ---------- 편집기 (/write/) ---------- */
+.ed { padding-top: 1.75rem; padding-bottom: 3rem; }
+.ed-head { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; justify-content: space-between; align-items: flex-end; margin-bottom: 1rem; }
+.ed-head h1 { margin: 0; font-size: 1.6rem; font-weight: 600; letter-spacing: -0.02em; }
+.ed-path { margin: 0.2rem 0 0; font-family: var(--mono); font-size: 0.82rem; color: var(--ink-3); overflow-wrap: anywhere; }
+.ed-acts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.ed-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem 0.9rem; margin-bottom: 1rem; }
+.ed-f { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.85rem; color: var(--ink-2); margin-bottom: 0.6rem; }
+.ed-form .ed-f { margin-bottom: 0; }
+.ed-f-wide { grid-column: 1 / -1; }
+.ed-f input, .ed-f select, .ed-f textarea { font: inherit; font-size: 1rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0.45rem 0.6rem; min-width: 0; }
+.ed-f input:focus, .ed-f select:focus, .ed-f textarea:focus, #ed-text:focus { outline: none; border-color: var(--ink); }
+.ed-bar { display: flex; gap: 0.3rem; overflow-x: auto; padding-bottom: 0.5rem; }
+.ed-bar button { flex: none; padding: 0.3rem 0.65rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font-size: 0.88rem; cursor: pointer; white-space: nowrap; }
+.ed-bar button:hover { border-color: var(--ink); }
+.ed-panes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+#ed-text { width: 100%; min-height: 70vh; resize: vertical; padding: 1rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; font-family: var(--mono); font-size: 0.92rem; line-height: 1.7; tab-size: 2; }
+.ed-preview { min-width: 0; max-height: 70vh; overflow-y: auto; padding: 1rem 1.1rem; border: 1px dashed var(--line); border-radius: 8px; }
+.ed-note { margin: 0.75rem 0 0; font-size: 0.82rem; color: var(--ink-3); }
+.ed-status { min-height: 1.5rem; margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--ink-2); }
+.ed-only-narrow { display: none; }
+.ed-dlg { width: min(44rem, calc(100vw - 1.5rem)); max-height: calc(100vh - 3rem); padding: 1.25rem; background: var(--surface); color: var(--ink); border: 1px solid var(--ink); border-radius: 10px; box-shadow: 4px 4px 0 var(--ink); }
+.ed-dlg::backdrop { background: color-mix(in srgb, var(--ink) 35%, transparent); }
+.ed-dlg h2 { margin: 0 0 0.75rem; font-size: 1.15rem; font-weight: 600; }
+.ed-dlg-acts { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 0.9rem; }
+.ed-difflist { font-family: var(--mono); font-size: 0.82rem; line-height: 1.6; max-height: 55vh; overflow: auto; border: 1px solid var(--line); border-radius: 6px; }
+.ed-difflist div { padding: 0 0.6rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ed-difflist .d-add { background: color-mix(in srgb, var(--wiki) 16%, transparent); }
+.ed-difflist .d-del { background: color-mix(in srgb, var(--fix) 14%, transparent); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--fix) 60%, transparent); }
+.ed-difflist .d-gap { color: var(--ink-3); text-align: center; }
+.ed-owner { margin-top: 2.5rem; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 8px; max-width: 34rem; }
+.ed-owner summary { cursor: pointer; font-weight: 500; color: var(--ink-2); }
+.ed-owner h2 { font-size: 1rem; margin: 1.25rem 0 0.4rem; }
+.ed-owner .rows li { padding: 0.7rem 0; }
+.ed-owner .rows small { display: block; color: var(--ink-3); }
+.ed-owner .rows .ed-dlg-acts { justify-content: flex-start; margin-top: 0.5rem; }
+.ed .quiz-ph { padding: 0.6rem 0.9rem; border: 1px dashed var(--ink-3); border-radius: 6px; color: var(--ink-2); }
+@media (max-width: 52rem) {
+  .ed-form { grid-template-columns: 1fr 1fr; }
+  .ed-panes { grid-template-columns: 1fr; }
+  .ed-panes .ed-preview { display: none; }
+  .ed-panes.show-preview .ed-preview { display: block; max-height: none; }
+  .ed-panes.show-preview #ed-text { display: none; }
+  .ed-only-narrow { display: inline-flex; }
+  #ed-text { min-height: 60vh; font-size: 1rem; }
+}

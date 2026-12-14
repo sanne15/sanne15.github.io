@@ -14,6 +14,11 @@ Project Compactness — 수학과 정보과학 블로그, 글에서 인용하는
 - O/X 퀴즈: `{% include quiz.html question="…" options="O,X" answer="1" %}`.
 - 게임 · 앱 추가: `_data/apps.yml`에 항목 추가.
 
+## 편집기
+
+- `/write/` 에서 글과 위키를 쓰고 고칩니다. 아래쪽 「사이트 주인 설정」에 깃허브 토큰(이 저장소의 Contents 읽기·쓰기 권한만 준 fine-grained 토큰)을 넣으면 「발행」 단추가 생깁니다.
+- 읽는 사람은 같은 편집기에서 고친 뒤 「제안 보내기」를 누릅니다. 받는 서버(`tools/suggest-worker`)를 배포해 `_config.yml`의 `suggest_api`에 주소를 넣으면 깃허브 계정 없이 받을 수 있고, 비워 두면 깃허브 이슈 창으로 넘어갑니다.
+
 ## 구조
 
 - `_layouts/`, `_includes/` 화면 틀 (테마 없이 직접 만든 것)

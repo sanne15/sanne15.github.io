@@ -1,0 +1,11 @@
+name = "compactness-suggest"
+main = "src.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+SITE = "https://sanne15.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "compactness-suggest"
+database_id = "여기에 D1 데이터베이스 ID"

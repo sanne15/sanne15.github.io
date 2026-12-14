@@ -20,7 +20,7 @@ summary: 한 문장 풀이
     <p>글에 나오는 개념을 한 항목씩 정리한 사전입니다. 글에서 점선 밑줄이 그어진 낱말을 누르면 이곳의 항목이 열립니다.</p>
     <div class="page-tools">
       <label class="field">{% include icon.html name="search" %}<span class="sr">항목 찾기</span><input type="search" placeholder="항목 찾기" data-term-filter autocomplete="off"></label>
-      <a class="btn btn-fix" href="{{ src }}/new/{{ site.source_branch }}/_wiki?filename={{ '새 항목.md' | url_encode }}&amp;value={{ tpl | url_encode }}" target="_blank" rel="noopener">{% include icon.html name="plus" %}새 항목 제안</a>
+      <a class="btn btn-fix" href="{{ '/write/' | relative_url }}?new=wiki">{% include icon.html name="plus" %}새 항목 제안</a>
     </div>
   </header>
 
@@ -53,11 +53,11 @@ summary: 한 문장 풀이
       </div>
       <div class="side-box">
         <h2>항목을 고치려면</h2>
-        <p>각 항목 끝의 「원문 편집해서 제안」을 누르십시오. 고친 기록도 같은 곳에서 볼 수 있습니다.</p>
+        <p>각 항목 끝의 「편집기에서 고쳐 제안」을 누르십시오. 고친 기록도 같은 곳에서 볼 수 있습니다.</p>
       </div>
       <div class="side-box side-soon">
         <h2>준비 중</h2>
-        <p>항목 사이의 연결을 한눈에 보는 그래프, 깃허브 계정 없이 보내는 편집 제안.</p>
+        <p>항목 사이의 연결을 한눈에 보는 그래프.</p>
       </div>
     </aside>
   </div>

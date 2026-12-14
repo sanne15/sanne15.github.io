@@ -16,6 +16,7 @@ google_site_verification: "LP3W7Rkb5T76dKH6M_YljVGNDBp7mboqonskf_gMu7A"
 source_repo: "sanne15/sanne15.github.io"   # 글과 위키 원본. 수정 제안(편집 · 이슈)이 여기로 감
 source_branch: "main"
 comments_repo: "sanne15/blogcomments"       # utterances 댓글
+suggest_api: ""                             # 수정 제안 받는 서버 주소. 비우면 제안이 깃허브 이슈 창으로 간다 (tools/suggest-worker)
 
 links:
   about: /notice/About-Me/
