@@ -1,5 +1,7 @@
 # main links
 main:
+  - title: "Apps"
+    url: /apps/
   - title: "Tags"
     url: /tags/
   - title: "About"

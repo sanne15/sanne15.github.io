@@ -1,0 +1,53 @@
+# /apps/ 페이지에 표시되는 앱 목록입니다.
+# 앱을 추가하려면 아래 형식으로 항목을 하나 더 적고 push하면 됩니다.
+#
+#   name      : 앱 이름
+#   reading   : 이름 아래에 작게 붙는 읽기·부제 (없어도 됨)
+#   url       : 앱 주소
+#   category  : 분류 (필터 버튼으로 쓰임. 예: 학습, 게임, 도구)
+#   status    : 운영 중 / 개발 중 / 보관
+#   summary   : 한 줄 소개
+#   points    : 특징 2~4개
+#   glyph     : 아이콘 칸에 넣을 글자 한 자
+#   icon      : 아이콘 이미지 경로 (적으면 glyph 대신 이미지가 뜸. 예: /assets/images/apps/goitaku.png)
+#   color     : 대표 색
+#   since     : 시작한 때
+
+- name: 語彙の匠
+  reading: 어휘의 달인 · goitaku
+  url: https://goitaku.com/
+  category: 학습
+  status: 개발 중
+  summary: 도트 그래픽으로 만든 일본어 어휘 암기 앱입니다.
+  points:
+    - AI가 골라 주는 복습과 망각곡선 기반 복습
+    - 상용한자 2136자를 실제 읽기로 시험
+    - 아오조라 문고 독해와 글에서 단어 추출
+  glyph: 語
+  color: "#e0653a"
+  since: 2026.12
+
+- name: 체스 수읽기
+  reading: Stockfish 체스 분석기
+  url: https://chess-sueikgi.pages.dev/
+  category: 도구
+  status: 운영 중
+  summary: Stockfish로 대국을 분석하고 오프닝·전술을 익히는 체스 도구입니다.
+  points:
+    - 수마다 돌아가며 캐릭터가 말풍선으로 해설하는 리뷰
+    - 오프닝·전술 강의
+    - 웹앱으로 설치해서 사용
+  glyph: ♞
+  color: "#4f9d78"
+  since: 2026.11
+
+- name: 한자미궁
+  reading: 漢字迷宮
+  url: https://hanjamigung.pages.dev/
+  category: 게임
+  status: 개발 중
+  summary: 한자를 소재로 한 웹게임입니다.
+  points: []
+  glyph: 迷
+  color: "#7b6fd6"
+  since: ""
