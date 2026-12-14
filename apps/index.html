@@ -55,7 +55,7 @@ a{color:inherit; text-decoration:none}
 }
 .filters button[aria-pressed="true"]{background:var(--text); color:var(--bg); border-color:var(--text); font-weight:600}
 
-.grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); list-style:none; margin:0; padding:0}
+.grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); list-style:none; margin:0; padding:0}
 .card{
   --c:#888;
   position:relative; display:flex; flex-direction:column; height:100%;
@@ -74,8 +74,16 @@ a{color:inherit; text-decoration:none}
 .tile img{width:100%; height:100%; object-fit:cover; display:block}
 .name{margin:0; font-size:21px; font-weight:700; letter-spacing:-.01em; line-height:1.25}
 .reading{margin:2px 0 0; font-size:13px; color:var(--faint)}
-.summary{margin:18px 0 0; font-size:15.5px}
-.points{margin:12px 0 0; padding:0; list-style:none; color:var(--dim); font-size:14px}
+.tile img.px{image-rendering:pixelated}
+.tagline{margin:18px 0 0; font-size:17px; font-weight:700; letter-spacing:-.01em; line-height:1.4}
+.summary{margin:8px 0 0; font-size:14.5px; color:var(--dim)}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:16px 0 0; padding:12px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.stats div{display:flex; flex-direction:column-reverse}
+.stats dt{font-size:12px; color:var(--faint)}
+.stats dd{margin:0; font-size:20px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-.02em; color:var(--c)}
+.tags{margin:14px 0 0; display:flex; flex-wrap:wrap; gap:4px 10px; font-size:12.5px; color:var(--faint)}
+.tags span::before{content:"#"; opacity:.6}
+.points{margin:14px 0 0; padding:0; list-style:none; color:var(--dim); font-size:14px}
 .points li{position:relative; padding-left:14px; margin-top:4px}
 .points li::before{content:""; position:absolute; left:0; top:.68em; width:5px; height:5px; border-radius:50%; background:var(--c)}
 .foot{margin-top:auto; padding-top:20px; display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--faint)}
@@ -118,18 +126,28 @@ a{color:inherit; text-decoration:none}
     <li data-cat="{{ app.category | escape }}">
       <a class="card" href="{{ app.url }}" target="_blank" rel="noopener" style="--c:{{ app.color | default: '#888' }}">
         <div class="head">
-          <div class="tile" aria-hidden="true">{% if app.icon %}<img src="{{ app.icon }}" alt="" loading="lazy">{% else %}{{ app.glyph | default: "·" }}{% endif %}</div>
+          <div class="tile" aria-hidden="true">{% if app.icon %}<img src="{{ app.icon }}" alt="" loading="lazy"{% if app.pixel %} class="px"{% endif %}>{% else %}{{ app.glyph | default: "·" }}{% endif %}</div>
           <div>
             <h2 class="name">{{ app.name | escape }}</h2>
             {% if app.reading %}<p class="reading">{{ app.reading | escape }}</p>{% endif %}
           </div>
         </div>
+        {% if app.tagline %}<p class="tagline">{{ app.tagline | escape }}</p>{% endif %}
         <p class="summary">{{ app.summary | escape }}</p>
+        {% if app.stats and app.stats.size > 0 %}
+        <dl class="stats">
+          {% for s in app.stats %}<div><dt>{{ s.label | escape }}</dt><dd>{{ s.n | escape }}</dd></div>
+          {% endfor %}
+        </dl>
+        {% endif %}
         {% if app.points and app.points.size > 0 %}
         <ul class="points">
           {% for p in app.points %}<li>{{ p | escape }}</li>
           {% endfor %}
         </ul>
+        {% endif %}
+        {% if app.tags and app.tags.size > 0 %}
+        <p class="tags">{% for t in app.tags %}<span>{{ t | escape }}</span>{% endfor %}</p>
         {% endif %}
         <div class="foot">
           <span class="meta">
