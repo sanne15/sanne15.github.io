@@ -1,56 +1,45 @@
 ---
 permalink: /terms/
 title: "약관 및 개인정보처리방침"
-last_modified_at: 2024-11-07T02:42:38-04:00
-toc: true
+lede: "이 사이트가 무엇을 모으고 무엇을 모으지 않는지, 보내 주신 글이 어떻게 쓰이는지 적었습니다."
+last_modified_at: 2026-12-14
 ---
 
-## Privacy Policy
+고친 날: 2026년 12월 14일
 
-The privacy of my visitors is extremely important. This Privacy Policy outlines the types of personal information that is received and collected and how it is used.
+## 이 사이트가 직접 모으는 정보
 
-First and foremost, I will never share your email address or any other personal information to anyone without your direct consent.
+없습니다. 이 사이트는 서버 없이 정해진 파일만 보여 주는 정적 사이트이고, 회원 가입이나 방문 통계 도구가 없습니다.
 
-### Log Files
+브라우저에 저장하는 것은 밝은 화면과 어두운 화면 중 무엇을 골랐는지 하나뿐입니다. 이 값은 방문자의 기기에만 남고 어디로도 보내지 않습니다.
 
-Like many other websites, this site uses log files to help learn about when, from where, and how often traffic flows to this site. The information in these log files include:
+## 바깥 서비스
 
-* Internet Protocol addresses (IP)
-* Types of browser
-* Internet Service Provider (ISP)
-* Date and time stamp
-* Referring and exit pages
-* Number of clicks
+사이트를 보여 주고 기능을 돌리는 데 아래 서비스를 씁니다. 페이지를 열면 이 서비스들에 접속 기록(IP 주소 등)이 남을 수 있고, 그 정보는 각 서비스의 방침에 따라 다뤄집니다.
 
-All of this information is not linked to anything that is personally identifiable.
+- **GitHub Pages**: 사이트를 올려 둔 곳입니다.
+- **Google Fonts**: 글꼴을 불러옵니다.
+- **cdnjs (MathJax)**: 수식을 그립니다.
+- **utterances**: 댓글과 방명록입니다. 글을 남기려면 깃허브 계정으로 로그인해야 하고, 남긴 글은 깃허브 저장소의 이슈로 공개 저장됩니다.
 
-### Cookies and Web Beacons
+## 댓글과 수정 제안
 
-When you visit this site "convenience" cookies are stored on your computer when you submit a comment to help you log in faster to [Disqus](http://disqus.com) the next time you leave a comment.
+댓글, 방명록, 수정 제안, 위키 항목 제안은 모두 깃허브의 이슈나 풀 리퀘스트로 들어옵니다. 깃허브 계정 이름과 함께 누구나 볼 수 있게 공개되므로, 공개되면 곤란한 내용은 적지 말아 주십시오. 남긴 글은 깃허브에서 직접 고치거나 지울 수 있습니다.
 
-Third-party advertisers may also place and read cookies on your browser and/or use web beacons to collect information. This site has no access or control over these cookies. You should review the respective privacy policies on any and all third-party ad servers for more information regarding their practices and how to opt-out.
+보내 주신 수정 제안은 확인한 뒤 글이나 위키에 반영할 수 있고, 반영하지 않을 수도 있습니다. 제안을 보내시면 그 내용을 이 사이트에 써도 좋다고 허락하신 것으로 봅니다.
 
-If you wish to disable cookies, you may do so through your web browser options. Instructions for doing so can be found on the specific web browsers' websites.
+광고, 욕설, 남을 해치는 글은 알리지 않고 지울 수 있습니다.
 
-#### Google Analytics
+## 글과 위키의 내용
 
-Google Analytics is a web analytics tool I use to help understand how visitors engage with this website. It reports website trends using cookies and web beacons without identifying individual visitors. You can read [Google Analytics Privacy Policy](http://www.google.com/analytics/learn/privacy.html).
+글과 위키는 공부하면서 정리한 것이라 틀린 내용이 있을 수 있습니다. 틀린 곳을 발견하시면 수정을 제안해 주십시오. 이 사이트의 내용을 믿고 한 일의 결과는 책임지지 않습니다.
 
-#### Google Adsense
+글과 위키의 저작권은 글쓴이에게 있습니다. 인용하실 때는 출처를 밝혀 주십시오. 글에 실린 바깥 자료의 권리는 각 원저작자에게 있습니다.
 
-Google Adsense, a third party affiliate marketing network, uses cookies to help make sure I get a commission when you buy a product after clicking on a link or ad banner that takes you to the site of one of their merchants. You can read [Google Adsense Privacy Policy](http://support.google.com/adsense/bin/answer.py?hl=en&answer=48182).
+## 게임과 도구
 
-## Disclosure Policy
+「게임」 층에 소개한 웹게임과 도구는 각각 다른 주소에서 돌아가는 별도의 서비스입니다. 저마다의 이용약관이 있으니 그곳의 안내를 따라 주십시오.
 
-I make money on this website through affiliate programs. If you click an affiliate link or ad banner and buy the product, you help support this website because I'll get a percentage of that sale.
+## 문의
 
-Currently I'm an affiliate for Amazon and Google Adsense.
-
-What this means for you:
-
-* I became an affiliate to earn revenue towards the costs of running and maintaining this website. Where I have direct control over which ads are served on this website I offer only products that are directly related to the topic of this website and products that a reader/subscriber would have a genuine interest in or need of.
-* I do not and will not recommend a product just for the sake of making money.
-* I do not let the compensation I receive influence the content, topics, posts, or opinions expressed on this website.
-* I respect and value my readers too much to write anything other than my own genuine and objective opinions and advice.
-
-Just like this website, my Disclosure Policy is a work in progress. As the revenue streams evolve, so will this page.
+[방명록](/방명록/)에 남기시거나 [깃허브 이슈](https://github.com/sanne15/sanne15.github.io/issues)로 보내 주십시오.
