@@ -11,7 +11,7 @@
 # https://mmistakes.github.io/minimal-mistakes/docs/quick-start-guide/#installing-the-theme
 
 # theme                  : "minimal-mistakes-jekyll"
-# remote_theme           : "mmistakes/minimal-mistakes"
+remote_theme             : "mmistakes/minimal-mistakes@4.24.0"
 minimal_mistakes_skin    : "dark" # "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise"
 
 # Site Settings
@@ -106,7 +106,7 @@ analytics:
 author:
   name             : "Minjae Kim"
   avatar           : "/assets/images/profile.jpg"
-  bio              : "**Software Engineer & Data Scientist**\nMajoring in Computer Science & Engineering."
+  bio              : "**Software Engineer & Data Scientist**\nMajoring in Electrical & Computer Engineering."
   location         : "Seoul, Korea"
   email            : "prasiona256@snu.ac.kr"
   links:
@@ -116,11 +116,7 @@ author:
     - label: "Website"
       icon: "fas fa-fw fa-link"
       url: "https://sanne15.github.io/"
-    - label: "Twitter"
-      icon: "fab fa-fw fa-twitter-square"
       # url: "https://twitter.com/"
-    - label: "Facebook"
-      icon: "fab fa-fw fa-facebook-square"
       # url: "https://facebook.com/"
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
@@ -132,23 +128,13 @@ author:
 # Site Footer
 footer:
   links:
-    - label: "Twitter"
-      icon: "fab fa-fw fa-twitter-square"
       # url:
-    - label: "Facebook"
-      icon: "fab fa-fw fa-facebook-square"
       # url:
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
       url: "https://github.com/sanne15"
-    - label: "GitLab"
-      icon: "fab fa-fw fa-gitlab"
       # url:
-    - label: "Bitbucket"
-      icon: "fab fa-fw fa-bitbucket"
       # url:
-    - label: "Instagram"
-      icon: "fab fa-fw fa-instagram"
       # url: "https://www.instagram.com/minjae_.14/"
 
 
@@ -180,6 +166,9 @@ exclude:
   - package-lock.json
   - Rakefile
   - README
+  - README.md
+  - docker-compose.yml
+  - banner.js
   - tmp
   - /docs # ignore Minimal Mistakes /docs
   - /test # ignore Minimal Mistakes /test
@@ -224,6 +213,7 @@ timezone: Asia/Seoul
 
 # Plugins (previously gems:)
 plugins:
+  - jekyll-remote-theme
   - jekyll-paginate
   - jekyll-sitemap
   - jekyll-gist

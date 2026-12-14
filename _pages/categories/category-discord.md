@@ -1,7 +1,7 @@
 ---
 title: "디스코드 봇개발"
 layout: archive
-permalink: categories/discord
+permalink: categories/Discord
 author_profile: true
 sidebar_main: true
 types: posts
