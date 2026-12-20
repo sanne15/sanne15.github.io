@@ -61,6 +61,8 @@ include:
   - _pages
 exclude:
   - README.md
+  - CLAUDE.md
+  - PROGRESS.md
   - LICENSE
   - Gemfile
   - Gemfile.lock
