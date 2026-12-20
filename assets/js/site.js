@@ -1,5 +1,5 @@
 /* Project Compactness — 화면 동작
-   화면 모드 · 검색 · 분류 고르기 · 목차 · 위키 링크와 미리보기 · 드래그한 문장 수정 제안 · 댓글 */
+   화면 모드 · 검색 · 분류 고르기 · 목차 · 위키 링크와 미리보기 · 위키 그래프 · 드래그한 문장 수정 제안 · 댓글 */
 (function () {
   'use strict';
 
@@ -155,6 +155,101 @@
     }
     return wikiReady;
   }
+  /* ---------- 위키: 항목 연결 그래프 ---------- */
+  (function () {
+    var box = $('[data-wiki-graph]');
+    if (!box) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    function svg(tag, attrs, text) {
+      var n = document.createElementNS(NS, tag);
+      for (var k in attrs || {}) n.setAttribute(k, attrs[k]);
+      if (text != null) n.textContent = text;
+      return n;
+    }
+    fetch(SITE.wikiIndex).then(function (r) { return r.json(); }).then(function (list) {
+      if (!list || list.length < 2) return;
+      var at = {};
+      var nodes = list.map(function (w, i) {
+        at[w.t] = i;
+        return { w: w, x: 0, y: 0, dx: 0, dy: 0, near: {} };
+      });
+      var edges = [], seen = {};
+      list.forEach(function (w, i) {
+        (w.l || []).forEach(function (t) {
+          var j = at[t];
+          if (j == null || j === i) return;
+          var key = Math.min(i, j) + '-' + Math.max(i, j);
+          if (seen[key]) return;
+          seen[key] = true;
+          edges.push([i, j]);
+          nodes[i].near[j] = nodes[j].near[i] = true;
+        });
+      });
+
+      /* 자리 잡기: 원 위에서 시작해 밀고 당긴다. 난수를 쓰지 않아 늘 같은 그림이 나온다. */
+      var n = nodes.length, k = Math.sqrt(1 / n);
+      nodes.forEach(function (nd, i) {
+        var t = 2 * Math.PI * i / n - Math.PI / 2;
+        nd.x = 0.5 + 0.35 * Math.cos(t); nd.y = 0.5 + 0.35 * Math.sin(t);
+      });
+      for (var step = 0; step < 300; step++) {
+        var heat = 0.1 * (1 - step / 300);
+        nodes.forEach(function (a) { a.dx = (0.5 - a.x) * 0.02; a.dy = (0.5 - a.y) * 0.02; });
+        for (var i = 0; i < n; i++) for (var j = i + 1; j < n; j++) {
+          var a = nodes[i], b = nodes[j];
+          var ux = a.x - b.x, uy = a.y - b.y, d = Math.sqrt(ux * ux + uy * uy) || 0.001;
+          var f = k * k / d / d;
+          a.dx += ux * f; a.dy += uy * f; b.dx -= ux * f; b.dy -= uy * f;
+        }
+        edges.forEach(function (e) {
+          var a = nodes[e[0]], b = nodes[e[1]];
+          var ux = a.x - b.x, uy = a.y - b.y, d = Math.sqrt(ux * ux + uy * uy) || 0.001;
+          var f = d / k;
+          a.dx -= ux * f; a.dy -= uy * f; b.dx += ux * f; b.dy += uy * f;
+        });
+        nodes.forEach(function (a) {
+          var d = Math.sqrt(a.dx * a.dx + a.dy * a.dy) || 0.001, m = Math.min(d, heat);
+          a.x += a.dx / d * m; a.y += a.dy / d * m;
+        });
+      }
+      var W = 300, H = 250, PX = 52, PT = 22, PB = 36;
+      var xs = nodes.map(function (a) { return a.x; }), ys = nodes.map(function (a) { return a.y; });
+      var x0 = Math.min.apply(0, xs), x1 = Math.max.apply(0, xs), y0 = Math.min.apply(0, ys), y1 = Math.max.apply(0, ys);
+      /* 가로는 이름표가 겹치지 않게 끝까지 펴고, 세로는 그보다 더 늘이지 않는다 */
+      var sx = (W - 2 * PX) / Math.max(x1 - x0, 1e-6), sy = Math.min((H - PT - PB) / Math.max(y1 - y0, 1e-6), sx);
+      nodes.forEach(function (a) {
+        a.x = W / 2 + (a.x - (x0 + x1) / 2) * sx;
+        a.y = (PT + H - PB) / 2 + (a.y - (y0 + y1) / 2) * sy;
+      });
+
+      var root = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'group', 'aria-label': '위키 항목 연결 그래프' });
+      var lines = edges.map(function (e) {
+        var a = nodes[e[0]], b = nodes[e[1]];
+        return root.appendChild(svg('line', { x1: a.x.toFixed(1), y1: a.y.toFixed(1), x2: b.x.toFixed(1), y2: b.y.toFixed(1) }));
+      });
+      var quiet = n > 12; /* 항목이 많아지면 이름은 가리킬 때만 보인다 */
+      nodes.forEach(function (a, i) {
+        var r = 7 + Math.min(a.w.p || 0, 6) * 1.2, h = r * 0.58;
+        var link = svg('a', { href: a.w.u, class: 'gn' + (quiet ? ' quiet' : '') });
+        link.appendChild(svg('title', {}, a.w.s ? a.w.t + ' — ' + a.w.s : a.w.t));
+        link.appendChild(svg('polygon', { points: [a.x - r, a.y, a.x, a.y - h, a.x + r, a.y, a.x, a.y + h].map(function (v) { return v.toFixed(1); }).join(' ') }));
+        link.appendChild(svg('text', { x: a.x.toFixed(1), y: (a.y + h + 14).toFixed(1), 'text-anchor': 'middle' }, a.w.t));
+        a.el = root.appendChild(link);
+        function light(on) {
+          root.classList.toggle('hot', on);
+          nodes.forEach(function (b, j) { b.el.classList.toggle('on', on && (j === i || !!a.near[j])); });
+          edges.forEach(function (e, m) { lines[m].classList.toggle('on', on && (e[0] === i || e[1] === i)); });
+        }
+        link.addEventListener('mouseenter', function () { light(true); });
+        link.addEventListener('mouseleave', function () { light(false); });
+        link.addEventListener('focus', function () { light(true); });
+        link.addEventListener('blur', function () { light(false); });
+      });
+      $('[data-wiki-graph-fig]', box).appendChild(root);
+      box.hidden = false;
+    }).catch(function () { /* 그래프를 못 그리면 상자를 감춘 채 둔다 */ });
+  })();
+
   function newWikiUrl(name) {
     return SITE.write + '?new=wiki&title=' + encodeURIComponent(name);
   }
