@@ -8,4 +8,4 @@ SITE = "https://sanne15.github.io"
 [[d1_databases]]
 binding = "DB"
 database_name = "compactness-suggest"
-database_id = "여기에 D1 데이터베이스 ID"
+database_id = "e486dcb8-badc-4b50-9000-1f98e1a152b7"

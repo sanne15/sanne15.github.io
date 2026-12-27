@@ -36,6 +36,8 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(env) });
+    // 관리 열쇠가 없으면 받아도 읽을 수 없고 접속 주소를 가릴 비밀값도 없으므로 아예 받지 않는다
+    if (!env.ADMIN_KEY) return json(env, { error: "아직 제안을 받을 준비가 되지 않았습니다." }, 503);
     try {
       await ready(env.DB);
 
