@@ -2,7 +2,7 @@
    - ?path=_posts/…md        있는 글이나 위키 항목을 고친다
    - ?new=post | ?new=wiki   새로 쓴다 (&title= 로 제목을 미리 채울 수 있다)
    - &find=문장              원문에서 그 문장을 찾아 골라 둔다
-   읽는 사람은 「제안 보내기」, 주인은 깃허브 토큰을 넣고 「발행」. */
+   읽는 사람은 「제안 보내기」, 주인은 깃허브 토큰을 넣고 「발행」과 「그림」(단추 · 붙여 넣기 · 끌어다 놓기). */
 (function () {
   'use strict';
   var SITE = window.SITE || {}, ED = window.EDITOR || {};
@@ -25,6 +25,7 @@
   function say(msg, bad) { statusEl.textContent = msg || ''; statusEl.style.color = bad ? 'var(--fix)' : ''; }
   function encPath(p) { return p.split('/').map(encodeURIComponent).join('/'); }
   function okPath(p) { return /^(_posts|_wiki)\/[^\\]+\.md$/.test(p) && p.indexOf('..') === -1; }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function b64(s) {
     var bytes = new TextEncoder().encode(s), bin = '';
     for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
@@ -39,7 +40,7 @@
     var title = clean(form.title.value);
     if (!title) return null;
     if (state.mode === 'wiki') return '_wiki/' + title + '.md';
-    return '_posts/' + form.category.value.toLowerCase() + '/' + (form.date.value || ED.today) + '-' + title + '.md';
+    return '_posts/' + form.category.value.toLowerCase() + '/' + (form.date.value || today()) + '-' + title + '.md';
   }
   function fullText() {
     if (state.mode === 'edit') return text.value;
@@ -48,7 +49,7 @@
       head = ['title: ' + y(f.title.value.trim()), 'aliases: [' + list(f.aliases.value).map(y).join(', ') + ']',
         'field: ' + y(f.field.value.trim()), 'summary: ' + y(f.summary.value.trim())];
     } else {
-      var d = f.date.value || ED.today;
+      var d = f.date.value || today();
       head = ['title: ' + y(f.title.value.trim()), 'excerpt: ' + y(f.excerpt.value.trim()),
         'categories:\n  - ' + f.category.value, 'tags:\n  - [' + list(f.tags.value).join(', ') + ']',
         'date: ' + d, 'last_modified_at: ' + d];
@@ -59,7 +60,7 @@
 
   /* ----- 미리보기 ----- */
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  var previewTimer;
+  var previewTimer, fresh = {}; // fresh: 이번에 올린 그림 주소 → 이 기기의 사본
   function preview() {
     var out = $('ed-preview');
     if (!window.marked) { out.textContent = '미리보기 도구를 불러오지 못했습니다.'; return; }
@@ -73,6 +74,13 @@
     var html = window.marked.parse(src, { gfm: true, breaks: false });
     html = html.replace(/@@M(\d+)@@/g, function (_, i) { return esc(math[+i]); });
     out.innerHTML = html.replace(/(<\/a>|<img[^>]*>)((?:\{:[^}]*\})+)(?=\S)/g, '$1');
+    // 방금 올려 아직 사이트에 없는 그림은 이 기기의 사본이나 저장소 원본으로 보여 준다
+    Array.prototype.forEach.call(out.querySelectorAll('img[src^="/assets/"]'), function (im) {
+      var src = im.getAttribute('src'), key = src;
+      try { key = decodeURI(src); } catch (e) { /* 깨진 주소는 그대로 */ }
+      if (fresh[key]) { im.src = fresh[key]; return; }
+      im.addEventListener('error', function () { im.src = RAW + src.slice(1); }, { once: true });
+    });
     // kramdown의 {: .class} 줄을 앞 문단의 class로 옮긴다
     Array.prototype.slice.call(out.querySelectorAll('p, li, h1, h2, h3')).forEach(function (el) {
       var m = el.innerHTML.match(/\s*\{:\s*([^}]*)\}\s*$/);
@@ -210,6 +218,119 @@
     }).catch(function (e) { say(e.message, true); }).then(function () { btn.disabled = false; });
   }
 
+  /* ----- 그림 올리기 (주인) ----- */
+  var IMG_MAX = 1600, IMG_BYTES = 5 * 1024 * 1024, pic = null, picJob = 0;
+  function kb(n) { return n < 1048576 ? Math.max(1, Math.round(n / 1024)) + 'KB' : (n / 1048576).toFixed(1) + 'MB'; }
+  function imgInfo(msg, bad) { $('ed-img-info').textContent = msg; $('ed-img-info').style.color = bad ? 'var(--fix)' : ''; }
+  function slug(s) {
+    return s.normalize('NFC').replace(/\.[^.]*$/, '').toLowerCase().replace(/[^0-9a-z가-힣ㄱ-ㆎ_-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
+  }
+  // 큰 그림은 줄이고 다시 저장한다. 다시 저장하면 사진에 든 촬영 위치 같은 정보도 빠진다. 움직이는 GIF는 그대로 둔다.
+  function shrink(file) {
+    if (file.type === 'image/gif') return Promise.resolve(file);
+    return new Promise(function (ok, no) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onerror = function () { URL.revokeObjectURL(url); no(new Error('그림을 읽지 못했습니다.')); };
+      im.onload = function () {
+        var k = Math.min(1, IMG_MAX / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        // WebP로 저장하지 못하는 브라우저는 PNG를 내놓는다. 사진이면 그때는 JPEG로 한다.
+        c.toBlob(function (b) {
+          if (b && b.type !== 'image/webp' && file.type === 'image/jpeg') return c.toBlob(function (j) { done(j); }, 'image/jpeg', 0.88);
+          done(b);
+        }, 'image/webp', 0.9);
+        function done(b) { if (b) ok(b); else no(new Error('그림을 바꾸지 못했습니다.')); }
+      };
+      im.src = url;
+    });
+  }
+  function pickImage(file) {
+    var job = ++picJob;
+    pic = null; $('ed-img-go').disabled = true; $('ed-img-view').hidden = true;
+    if (!file) return;
+    if (!/^image\/(png|jpeg|webp|gif)$/.test(file.type)) return imgInfo('PNG · JPG · WebP · GIF 그림만 올릴 수 있습니다.', true);
+    imgInfo('그림을 준비하는 중입니다.');
+    shrink(file).then(function (b) {
+      if (job !== picJob) return;
+      if (b.size > IMG_BYTES) throw new Error('그림이 너무 큽니다 (' + kb(b.size) + '). 5MB까지 올릴 수 있습니다.');
+      pic = { blob: b, url: URL.createObjectURL(b), ext: { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' }[b.type] };
+      $('ed-img-view').src = pic.url; $('ed-img-view').hidden = false;
+      if (!$('ed-img-name').value.trim()) $('ed-img-name').value = slug(file.name || '') || 'image';
+      imgInfo(kb(file.size) + ' → ' + kb(b.size) + '. 「올리기」를 누르면 바로 저장소에 저장되고, 글의 커서 자리에 들어갑니다.');
+      $('ed-img-go').disabled = false;
+    }).catch(function (e) { if (job === picJob) imgInfo(e.message, true); });
+  }
+  function openImage(file) {
+    $('ed-img-file').value = ''; $('ed-img-name').value = ''; $('ed-img-alt').value = '';
+    imgInfo('「올리기」를 누르면 바로 저장소에 저장되고, 글의 커서 자리에 들어갑니다.');
+    pickImage(file || null);
+    if (!$('ed-img').open) $('ed-img').showModal();
+  }
+  function blob64(b) {
+    return new Promise(function (ok, no) {
+      var r = new FileReader();
+      r.onload = function () { ok(String(r.result).split(',')[1]); }; r.onerror = function () { no(new Error('그림을 읽지 못했습니다.')); };
+      r.readAsDataURL(b);
+    });
+  }
+  // 같은 이름이 있으면 덮어쓰지 않고 뒤에 번호를 붙인다
+  function freePath(base, ext, n) {
+    var p = base + (n > 1 ? '-' + n : '') + '.' + ext;
+    return gh(API + encPath(p) + '?ref=' + encodeURIComponent(SITE.branch)).then(function (r) {
+      if (r.status === 404) return p;
+      if (r.status === 401 || r.status === 403) throw new Error('토큰이 틀렸거나 권한이 없습니다.');
+      if (!r.ok) throw new Error('저장소를 확인하지 못했습니다 (' + r.status + ').');
+      if (n >= 20) throw new Error('같은 이름의 그림이 너무 많습니다. 이름을 바꿔 주십시오.');
+      return freePath(base, ext, n + 1);
+    });
+  }
+  function uploadImage() {
+    if (!pic) return;
+    var p = pic, alt = $('ed-img-alt').value.replace(/[\[\]\n]/g, ' ').trim(), go = $('ed-img-go'), pub = $('ed-publish'), path;
+    go.disabled = true; pub.disabled = true; imgInfo('올리는 중입니다.');
+    var day = today();
+    freePath('assets/images/posts/' + day.slice(0, 4) + '/' + day.slice(5) + '-' + (slug($('ed-img-name').value + '.') || 'image'), p.ext, 1).then(function (f) {
+      path = f; return blob64(p.blob);
+    }).then(function (data) {
+      return gh(API + encPath(path), { method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: '그림: ' + path.replace(/^assets\/images\/posts\//, ''), content: data, branch: SITE.branch }) });
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? '토큰이 틀렸거나 권한이 없습니다.' : '올리지 못했습니다 (' + r.status + ').');
+      fresh['/' + path] = p.url;
+      $('ed-img').close();
+      insertImage('![' + alt + '](/' + path + '){: .align-center}');
+      say('그림을 올려 글에 넣었습니다. 글도 「발행」해야 사이트에 보입니다.');
+    }).catch(function (e) { imgInfo(e.message, true); go.disabled = false; }).then(function () { pub.disabled = false; });
+  }
+  function insertImage(md) {
+    var at = text.selectionEnd, v = text.value, a = v.slice(0, at), b = v.slice(at);
+    a += !a ? '' : /\n\n$/.test(a) ? '' : /\n$/.test(a) ? '\n' : '\n\n';
+    b = b.replace(/^\n{0,2}/, '');
+    text.value = a + md + '\n\n' + b;
+    text.focus(); text.selectionStart = text.selectionEnd = a.length + md.length + 2;
+    state.dirtyWarn = true; changed();
+  }
+  function firstImage(dt) { return Array.prototype.filter.call((dt && dt.files) || [], function (f) { return /^image\//.test(f.type); })[0]; }
+  $('ed-img-btn').addEventListener('click', function () { openImage(); });
+  $('ed-img-file').addEventListener('change', function () { pickImage(this.files[0]); });
+  $('ed-img-go').addEventListener('click', uploadImage);
+  text.addEventListener('paste', function (e) {
+    var f = firstImage(e.clipboardData);
+    if (!f || e.clipboardData.getData('text/plain')) return; // 글이 함께 있으면 글을 붙인다
+    e.preventDefault();
+    if (store('pc-gh-token')) openImage(f); else say('그림은 사이트 주인만 올릴 수 있습니다.', true);
+  });
+  text.addEventListener('dragover', function (e) { if (Array.prototype.indexOf.call(e.dataTransfer.types, 'Files') !== -1) e.preventDefault(); });
+  text.addEventListener('drop', function (e) {
+    if (!e.dataTransfer.files.length) return;
+    e.preventDefault(); // 막지 않으면 브라우저가 편집기를 떠나 그 파일을 연다
+    var f = firstImage(e.dataTransfer);
+    if (!store('pc-gh-token')) say('그림은 사이트 주인만 올릴 수 있습니다.', true);
+    else if (f) openImage(f); else say('그림 파일만 놓을 수 있습니다.', true);
+  });
+
   /* ----- 받은 제안 (주인) ----- */
   function admin(pathname, opt) {
     opt = opt || {};
@@ -257,7 +378,7 @@
     text.focus(); text.selectionStart = s + before.length; text.selectionEnd = s + before.length + sel.length;
     changed();
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.ed-bar button'), function (b) {
+  Array.prototype.forEach.call(document.querySelectorAll('.ed-bar button:not([id])'), function (b) {
     b.addEventListener('click', function () {
       var un = function (x) { return x.replace(/\\n/g, '\n'); }, p;
       if (b.dataset.wrap) { p = un(b.dataset.wrap).split('|'); insert(p[0], p[1]); }
@@ -278,6 +399,7 @@
   function ownerUi() {
     var has = !!store('pc-gh-token');
     $('ed-publish').hidden = !has;
+    $('ed-img-btn').hidden = !has;
     $('ed-suggest').classList.toggle('btn-quiet', has);
     $('ed-suggest').classList.toggle('btn-fix', !has);
     $('ed-key-row').hidden = !ED.api;
@@ -343,7 +465,7 @@
     $('ed-title').textContent = state.mode === 'wiki' ? '새 위키 항목' : '새 글';
     form.hidden = false;
     Array.prototype.forEach.call(form.querySelectorAll('[data-for]'), function (el) { el.hidden = el.dataset.for !== state.mode; });
-    form.date.value = ED.today;
+    form.date.value = today();
     if (!restoreDraft() && q.get('title')) form.title.value = q.get('title');
     changed(); ownerUi();
   }

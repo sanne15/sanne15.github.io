@@ -533,6 +533,8 @@ button { font: inherit; color: inherit; }
 .ed-dlg { width: min(44rem, calc(100vw - 1.5rem)); max-height: calc(100vh - 3rem); padding: 1.25rem; background: var(--surface); color: var(--ink); border: 1px solid var(--ink); border-radius: 10px; box-shadow: 4px 4px 0 var(--ink); }
 .ed-dlg::backdrop { background: color-mix(in srgb, var(--ink) 35%, transparent); }
 .ed-dlg h2 { margin: 0 0 0.75rem; font-size: 1.15rem; font-weight: 600; }
+.ed-img-view { display: block; max-width: 100%; max-height: 38vh; margin: 0 0 0.6rem; border: 1px solid var(--line); border-radius: 6px; }
+.ed-img-view[hidden] { display: none; }
 .ed-dlg-acts { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 0.9rem; }
 .ed-difflist { font-family: var(--mono); font-size: 0.82rem; line-height: 1.6; max-height: 55vh; overflow: auto; border: 1px solid var(--line); border-radius: 6px; }
 .ed-difflist div { padding: 0 0.6rem; white-space: pre-wrap; overflow-wrap: anywhere; }

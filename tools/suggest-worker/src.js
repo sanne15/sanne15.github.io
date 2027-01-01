@@ -3,8 +3,6 @@
 //   GET  /suggestions?status=   주인: Authorization: Bearer <ADMIN_KEY>
 //   POST /suggestions/:id       주인: { status: "done" | "rejected" | "open" }
 const MAX_TEXT = 200000, PER_HOUR = 10;
-// 대시보드에 ADMIM_KEY라는 이름으로 저장된 열쇠도 받는다. ADMIN_KEY로 다시 넣으면 그쪽이 우선이고, 그때 뒤쪽은 지워도 된다.
-const adminKey = (env) => env.ADMIN_KEY || env.ADMIM_KEY || "";
 
 function cors(env) {
   return {
@@ -25,12 +23,12 @@ async function ready(db) {
 async function ipKey(req, env) {
   const ip = req.headers.get("CF-Connecting-IP") || "unknown";
   const day = new Date().toISOString().slice(0, 10);
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip + "|" + day + "|" + (adminKey(env) || "")));
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip + "|" + day + "|" + (env.ADMIN_KEY || "")));
   return [...new Uint8Array(buf)].slice(0, 8).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 function isAdmin(req, env) {
   const h = req.headers.get("Authorization") || "";
-  return !!adminKey(env) && h === "Bearer " + adminKey(env);
+  return !!env.ADMIN_KEY && h === "Bearer " + env.ADMIN_KEY;
 }
 const okPath = (p) => typeof p === "string" && p.length < 300 && /^(_posts|_wiki)\/[^\\]+\.md$/.test(p) && !p.includes("..");
 
@@ -39,7 +37,7 @@ export default {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(env) });
     // 관리 열쇠가 없으면 받아도 읽을 수 없고 접속 주소를 가릴 비밀값도 없으므로 아예 받지 않는다
-    if (!adminKey(env)) return json(env, { error: "아직 제안을 받을 준비가 되지 않았습니다." }, 503);
+    if (!env.ADMIN_KEY) return json(env, { error: "아직 제안을 받을 준비가 되지 않았습니다." }, 503);
     try {
       await ready(env.DB);
 
